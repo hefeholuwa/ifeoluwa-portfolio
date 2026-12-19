@@ -76,7 +76,27 @@ export function Hero() {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 px-2 py-2 font-mono text-[12px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-heading)]"
         >
-          @{PROFILE.handle}
+          GitHub
+          <ArrowUpRight className="h-3 w-3" />
+        </a>
+
+        <a
+          href={PROFILE.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 px-2 py-2 font-mono text-[12px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-heading)]"
+        >
+          LinkedIn
+          <ArrowUpRight className="h-3 w-3" />
+        </a>
+
+        <a
+          href={PROFILE.xUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 px-2 py-2 font-mono text-[12px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-heading)]"
+        >
+          X
           <ArrowUpRight className="h-3 w-3" />
         </a>
       </div>

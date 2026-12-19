@@ -86,6 +86,34 @@ export function Contact() {
         </span>
 
         <a
+          href={PROFILE.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-0.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text-heading)]"
+        >
+          LinkedIn
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
+
+        <span className="text-[var(--border-strong)]" aria-hidden="true">
+          ·
+        </span>
+
+        <a
+          href={PROFILE.xUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-0.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text-heading)]"
+        >
+          X
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
+
+        <span className="text-[var(--border-strong)]" aria-hidden="true">
+          ·
+        </span>
+
+        <a
           href={PROFILE.cvUrl}
           target="_blank"
           rel="noopener noreferrer"
