@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .bg { fill: #111113; stroke: #27272a; }
+    .fg { fill: #fafaf9; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #f4f4f5; stroke: #d4d4d8; }
+      .fg { fill: #0c0c0e; }
+    }
+  </style>
+  <rect class="bg" x="2" y="2" width="60" height="60" rx="16" stroke-width="2" />
+  <text
+    class="fg"
+    x="50%"
+    y="53%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="25"
+    font-weight="600"
+    letter-spacing="-0.5"
+  >IA</text>
+</svg>

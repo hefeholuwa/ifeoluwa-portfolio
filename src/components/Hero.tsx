@@ -6,12 +6,14 @@ export function Hero() {
   return (
     <section id="top" className="pt-10 pb-10 sm:pt-12">
       <div className="flex items-center gap-3.5">
-        <div
-          aria-hidden="true"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] font-mono text-xs font-medium text-[var(--text-heading)]"
-        >
-          IA
-        </div>
+        <img
+          src={PROFILE.avatarUrl}
+          alt={PROFILE.name}
+          width={56}
+          height={56}
+          loading="eager"
+          className="h-14 w-14 shrink-0 rounded-full border border-[var(--border-strong)] object-cover"
+        />
         <div>
           <h1 className="text-[20px] font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
             {PROFILE.name}

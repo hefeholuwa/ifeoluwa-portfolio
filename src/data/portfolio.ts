@@ -42,6 +42,7 @@ export const PROFILE = {
   phone: '+234 814 657 9323',
   whatsappUrl: 'https://wa.me/2348146579323',
   githubUrl: 'https://github.com/hefeholuwa',
+  avatarUrl: 'https://avatars.githubusercontent.com/u/39457380?v=4',
   linkedinUrl: 'https://www.linkedin.com/in/ajogbeje-ifeoluwa/',
   xUrl: 'https://x.com/hefeh_oluwa',
   cvUrl: `${import.meta.env.BASE_URL}Ifeoluwa-Ajogbeje-CV.pdf`,
