@@ -13,7 +13,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
-      <main className="mx-auto max-w-[680px] px-6">
+      <main className="mx-auto max-w-[680px] px-4 sm:px-6">
         <Hero />
         <Projects />
         <Crafts />

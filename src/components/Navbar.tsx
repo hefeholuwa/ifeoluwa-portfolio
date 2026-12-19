@@ -17,8 +17,11 @@ const NAV_LINKS = [
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-page)]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[680px] items-center justify-between px-6 py-3.5">
-        <nav aria-label="Primary" className="flex items-center gap-5 text-[13px] text-[var(--text-muted)]">
+      <div className="mx-auto flex max-w-[680px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 sm:py-3.5">
+        <nav
+          aria-label="Primary"
+          className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[12px] text-[var(--text-muted)] sm:gap-x-5 sm:text-[13px]"
+        >
           <a
             href="#top"
             className="font-medium text-[var(--text-heading)] transition-opacity hover:opacity-75"
@@ -36,12 +39,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <a
             href={PROFILE.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[13px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-heading)]"
+            className="inline-flex items-center gap-1 text-[12px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-heading)] sm:text-[13px]"
           >
             resume
             <ArrowUpRight className="h-3.5 w-3.5" />

@@ -66,7 +66,7 @@ export function Crafts() {
 
   return (
     <section id="crafts" className="border-t border-[var(--border-hairline)] py-10">
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-editorial text-[28px] leading-none tracking-[-0.01em] text-[var(--text-heading)]">
           crafts.
         </h2>
@@ -75,15 +75,15 @@ export function Crafts() {
         </span>
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {/* ContrastCraft interactive probe */}
-        <div className="flex flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4">
-          <div>
+        <div className="flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4">
+          <div className="min-w-0">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[13px] font-medium text-[var(--text-heading)]">
                 ContrastCraft Probe
               </span>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="shrink-0 font-mono text-[11px] text-[var(--text-muted)]">
                 WCAG 2.2
               </span>
             </div>
@@ -137,18 +137,18 @@ export function Crafts() {
         </div>
 
         {/* Storelo MCP OAuth 2.1 inspector */}
-        <div className="flex flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4">
-          <div>
+        <div className="flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4">
+          <div className="min-w-0">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[13px] font-medium text-[var(--text-heading)]">
                 Storelo MCP Server
               </span>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="shrink-0 font-mono text-[11px] text-[var(--text-muted)]">
                 OAuth 2.1
               </span>
             </div>
 
-            <div className="mt-3 flex gap-1">
+            <div className="mt-3 flex flex-wrap gap-1">
               {MCP_TOOLS.map((item, idx) => (
                 <button
                   key={item.name}
@@ -165,10 +165,10 @@ export function Crafts() {
               ))}
             </div>
 
-            <div className="mt-2.5 space-y-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-code)] p-3 font-mono text-[11px] leading-relaxed">
+            <div className="mt-2.5 min-w-0 space-y-1.5 overflow-x-auto rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-code)] p-3 font-mono text-[11px] leading-relaxed">
               <div className="text-[var(--text-muted)]">scope: {tool.scope}</div>
-              <div className="truncate text-[var(--text-primary)]">{tool.request}</div>
-              <div className="truncate text-[var(--status-live)]">{tool.response}</div>
+              <div className="break-all text-[var(--text-primary)]">{tool.request}</div>
+              <div className="break-words text-[var(--status-live)]">{tool.response}</div>
             </div>
           </div>
         </div>
