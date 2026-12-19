@@ -43,7 +43,7 @@ export function Projects() {
   return (
     <section id="projects" className="border-t border-[var(--border-hairline)] py-10">
       <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <h2 className="font-editorial text-[28px] leading-none tracking-[-0.01em] text-[var(--text-heading)]">
+        <h2 className="font-editorial text-[28px] italic leading-none tracking-[-0.01em] text-[var(--text-heading)]">
           projects.
         </h2>
 

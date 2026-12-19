@@ -1,4 +1,4 @@
-import { writeFileSync, existsSync } from 'node:fs';
+import { writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const USERNAME = 'hefeholuwa';
@@ -13,8 +13,15 @@ const KNOWN_REPOS = new Set([
   'ifeoluwa-portfolio',
 ]);
 
-async function fetchRepos() {
-  const token = process.env.GH_SYNC_TOKEN || process.env.GITHUB_TOKEN;
+const LEVEL_MAP = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4,
+};
+
+async function fetchRepos(token) {
   const headers = {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'ifeoluwa-portfolio-sync',
@@ -23,7 +30,6 @@ async function fetchRepos() {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  // Use /user/repos when a personal token is provided so private repo metadata can sync too.
   const endpoint = process.env.GH_SYNC_TOKEN
     ? 'https://api.github.com/user/repos?per_page=100&affiliation=owner&sort=updated'
     : `https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`;
@@ -35,12 +41,96 @@ async function fetchRepos() {
   return response.json();
 }
 
-async function main() {
-  try {
-    const repos = await fetchRepos();
+async function fetchContributions(token) {
+  if (token) {
+    const query = `
+      query($login: String!) {
+        user(login: $login) {
+          contributionsCollection {
+            contributionCalendar {
+              totalContributions
+              weeks {
+                contributionDays {
+                  date
+                  contributionCount
+                  contributionLevel
+                }
+              }
+            }
+          }
+        }
+      }
+    `;
 
-    const byName = {};
-    const extraPublicRepos = [];
+    const response = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'ifeoluwa-portfolio-sync',
+      },
+      body: JSON.stringify({ query, variables: { login: USERNAME } }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`GitHub GraphQL returned ${response.status}`);
+    }
+
+    const json = await response.json();
+    const calendar = json?.data?.user?.contributionsCollection?.contributionCalendar;
+    if (calendar) {
+      const days = calendar.weeks.flatMap((week) =>
+        week.contributionDays.map((day) => ({
+          date: day.date,
+          count: day.contributionCount,
+          level: LEVEL_MAP[day.contributionLevel] ?? 0,
+        }))
+      );
+      return {
+        total: calendar.totalContributions ?? 0,
+        days,
+      };
+    }
+  }
+
+  const response = await fetch(
+    `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`
+  );
+  if (!response.ok) {
+    throw new Error(`Contributions API returned ${response.status}`);
+  }
+  const data = await response.json();
+  return {
+    total: data?.total?.lastYear ?? 0,
+    days: Array.isArray(data?.contributions) ? data.contributions : [],
+  };
+}
+
+async function main() {
+  const token = process.env.GH_SYNC_TOKEN || process.env.GITHUB_TOKEN || '';
+
+  let existing = {
+    syncedAt: null,
+    byName: {},
+    extraPublicRepos: [],
+    contributions: { total: 0, days: [] },
+  };
+  if (existsSync(OUTPUT_PATH)) {
+    try {
+      existing = JSON.parse(readFileSync(OUTPUT_PATH, 'utf8'));
+    } catch {
+      // Ignore parse error
+    }
+  }
+
+  let byName = existing.byName || {};
+  let extraPublicRepos = existing.extraPublicRepos || [];
+  let contributions = existing.contributions || { total: 0, days: [] };
+
+  try {
+    const repos = await fetchRepos(token);
+    const nextByName = {};
+    const nextExtra = [];
 
     for (const repo of repos) {
       if (repo.fork) continue;
@@ -56,34 +146,36 @@ async function main() {
         private: Boolean(repo.private),
       };
 
-      byName[repo.name.toLowerCase()] = entry;
+      nextByName[repo.name.toLowerCase()] = entry;
 
       if (!repo.private && !KNOWN_REPOS.has(repo.name) && (entry.description || entry.homepage)) {
-        extraPublicRepos.push(entry);
+        nextExtra.push(entry);
       }
     }
 
-    const payload = {
-      syncedAt: new Date().toISOString(),
-      byName,
-      extraPublicRepos: extraPublicRepos.slice(0, 6),
-    };
-
-    writeFileSync(OUTPUT_PATH, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-    console.log(
-      `Synced ${Object.keys(byName).length} repos (${extraPublicRepos.length} extra public) to ${OUTPUT_PATH}`
-    );
+    byName = nextByName;
+    extraPublicRepos = nextExtra.slice(0, 6);
   } catch (error) {
-    console.warn(`GitHub sync skipped: ${error.message}`);
-    if (!existsSync(OUTPUT_PATH)) {
-      const fallback = {
-        syncedAt: null,
-        byName: {},
-        extraPublicRepos: [],
-      };
-      writeFileSync(OUTPUT_PATH, `${JSON.stringify(fallback, null, 2)}\n`, 'utf8');
-    }
+    console.warn(`GitHub repos sync skipped: ${error.message}`);
   }
+
+  try {
+    contributions = await fetchContributions(token);
+  } catch (error) {
+    console.warn(`GitHub contributions sync skipped: ${error.message}`);
+  }
+
+  const payload = {
+    syncedAt: new Date().toISOString(),
+    byName,
+    extraPublicRepos,
+    contributions,
+  };
+
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  console.log(
+    `Synced ${Object.keys(byName).length} repos, ${contributions.total} contributions to ${OUTPUT_PATH}`
+  );
 }
 
 main();

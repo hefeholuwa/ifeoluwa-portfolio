@@ -17,7 +17,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="border-t border-[var(--border-hairline)] py-10">
-      <h2 className="font-editorial text-[28px] leading-none tracking-[-0.01em] text-[var(--text-heading)]">
+      <h2 className="font-editorial text-[28px] italic leading-none tracking-[-0.01em] text-[var(--text-heading)]">
         contact.
       </h2>
 
