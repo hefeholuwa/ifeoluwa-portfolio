@@ -42,7 +42,7 @@ export const PROFILE = {
   phone: '+234 814 657 9323',
   whatsappUrl: 'https://wa.me/2348146579323',
   githubUrl: 'https://github.com/hefeholuwa',
-  cvUrl: '/Ifeoluwa-Ajogbeje-CV.pdf',
+  cvUrl: `${import.meta.env.BASE_URL}Ifeoluwa-Ajogbeje-CV.pdf`,
   headline: 'Building & shipping complete web platforms from zero to production.',
   subheadline:
     'Full-stack product developer working AI-assisted to ship real-world commerce infrastructure, developer tooling, civic-scale data apps, and OAuth 2.1 MCP servers. Sole builder of Storelo, and Computer Science educator at secondary school level.',
@@ -127,6 +127,7 @@ export const PROJECTS: ProjectItem[] = [
     period: 'Public Project',
     visibility: 'Public Project',
     category: 'civic',
+    liveUrl: 'https://naija-vote-2027.vercel.app',
     repoUrl: 'https://github.com/hefeholuwa/naija-vote-2027',
     summary:
       'National-scale civic web application built with Next.js and TypeScript, indexing Nigeria’s complete electoral geography in a fast, accessible, multilingual interface.',
@@ -151,6 +152,7 @@ export const PROJECTS: ProjectItem[] = [
     period: 'Private Project',
     visibility: 'Private Project',
     category: 'civic',
+    liveUrl: 'https://speaklife-roan.vercel.app',
     summary:
       'Modern full-stack web application built on Next.js 16 and React 19 with Supabase Auth, Postgres, Realtime subscriptions, and Edge Functions—protected by automated GitHub Actions CI checks.',
     highlights: [
